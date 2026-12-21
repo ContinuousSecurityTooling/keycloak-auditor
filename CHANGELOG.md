@@ -1,4 +1,53 @@
 
+## [2.5.0](https://github.com/ContinuousSecurityTooling/keycloak-auditor/compare/v2.4.5...v2.5.0) (2026-12-21)
+
+### Bug Fixes
+
+* **build:** Register Lombok as annotation processor for JDK 25 ([ceef7ec](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/ceef7ec3ec63c6e643e49a62120be66fbf5b2d2a))
+
+* **Keycloak:** Handle Listener API changes ([81ce538](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/81ce538f3201f5f79faacba072448e8060e18722))
+
+
+
+### Dependency Updates
+
+* **deps:** Update dependency org.codehaus.mojo:versions-maven-plugin to v2.25.3 ([7e62378](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/7e623787e30fd7667a012e3d08933877b0baa2be))
+
+* **deps:** Update dependency tar-fs to v3.1.4 ([126bb10](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/126bb1021d8e1cdf9ff42a5d5ab9979c4ecabc9d))
+
+* **deps:** Update typescript-eslint monorepo to v8.74.0 ([70ca2c5](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/70ca2c574cc66a4edecc736738b40c46e5a7cb8b))
+
+* **deps:** Update dependency @types/node to v26.6.7 ([e17620b](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/e17620bd532782e7af754616eb5598e50ef05029))
+
+* **deps:** Update dependency @types/node to v26.6.10 ([e6393b4](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/e6393b482e7a2c22f2471ef02d8a9ec154a4ed05))
+
+* **deps:** Update dependency @types/node to v26.6.11 ([d349226](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/d3492269b5e30dee2d135843064306bc07bd5557))
+
+* **deps:** Update mockito monorepo to v5.25.0 ([bcfa02f](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/bcfa02f44696551b4d48a0c3f32dcc3fb204a043))
+
+* **deps:** Update dependency eslint-config-prettier to v10.1.9 ([4892c42](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/4892c42197c4260f21f4d22ab560494fa48dfe57))
+
+* **deps:** Update dependency eslint to v10.16.0 ([1eb0041](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/1eb0041257bd715f624ecfca53b6c58b532bad80))
+
+* **deps:** Update dependency eslint-config-prettier to v10.2.0 ([cb26387](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/cb26387b7da17a2b607a1078e464d06a8bfa6e66))
+
+* **deps:** Update typescript-eslint monorepo to v8.75.0 ([fe9be9e](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/fe9be9e5be3c2c9fc07da49fae4be4f6f67f3dda))
+
+* **deps:** Update dependency @types/node to v26.6.12 ([f988445](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/f988445b017cff42dc411ec5a0ba109074ffbd97))
+
+* **deps:** Update dependency org.codehaus.mojo:versions-maven-plugin to v2.26.0 ([d815385](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/d815385892dc98fbb904ea08c9a151cdff1750e9))
+
+* **deps:** Update sdk deps ([17ed8d0](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/17ed8d0fc21db7b10f05bcbc46c99a976ab31a1b))
+
+* **deps:** Update sdk deps ([3419ec9](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/3419ec9f72f779022fcaea248629bae7bd534575))
+
+* **deps:** Update dependency java-jdk to v25 ([1be6b13](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/1be6b1371ab41f1c8253faacbdd26d2398dad9bb))
+
+* **deps:** Update dependency glob to v15 ([eb3b552](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/eb3b552c77b4e68aa8396e3d8ef4c48c99bb5129))
+
+
+
+
 ## [2.4.5](https://github.com/ContinuousSecurityTooling/keycloak-auditor/compare/v2.4.4...v2.4.5) (2026-11-19)
 
 ### Bug Fixes

@@ -47,7 +47,7 @@
     "unrs-resolver@1.11.1": true
   },
   "overrides": {
-    "glob": "^14.0.6",
+    "glob": "^15.0.0",
     "test-exclude": {
       ".": "^7.0.1",
       "minimatch": "^11.0.8"

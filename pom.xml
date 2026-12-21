@@ -3,7 +3,7 @@
 
     <groupId>net.continuous-security-tools</groupId>
     <artifactId>keycloak-auditor</artifactId>
-    <version>2.4.6-SNAPSHOT</version>
+    <version>2.5.0</version>
     <name>Auditing Tooling for Keycloak Server</name>
     <packaging>pom</packaging>
 

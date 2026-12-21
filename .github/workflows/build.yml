@@ -86,10 +86,28 @@ jobs:
           # renovate: datasource=docker depName=quay.io/keycloak/keycloak
           - "26.7.2"
           - "nightly"
+        # Keycloak < 26 ships Byte Buddy 1.14.x (supports up to Java 22) and fails its build step on
+        # newer JDKs ("Java 25 (69) is not supported by the current version of Byte Buddy"), so run
+        # those servers on JDK 21. The SPI is still built with the JDK below (targeting Java 17).
+        include:
+          - kcVersion: "24.0.5"
+            serverJava: "21"
+          - kcVersion: "25.0.6"
+            serverJava: "21"
     steps:
       - uses: actions/checkout@v7
       - name: "Use Node.js"
         uses: actions/setup-node@v7
+      # installed first, so the build JDK below stays the default JAVA_HOME
+      - name: Install Java for Keycloak server runtime
+        if: ${{ matrix.serverJava }}
+        uses: actions/setup-java@v6
+        with:
+          distribution: "temurin"
+          java-version: ${{ matrix.serverJava }}
+      - name: Remember Java for Keycloak server runtime
+        if: ${{ matrix.serverJava }}
+        run: echo "SERVER_JAVA_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
       - name: Install Java
         uses: actions/setup-java@v6
         with:
@@ -111,6 +129,8 @@ jobs:
           retry_on: error
           timeout_minutes: 10
           command: |
+            if [ -n "$SERVER_JAVA_HOME" ]; then export JAVA_HOME="$SERVER_JAVA_HOME"; fi
+            echo "Keycloak server runtime: $("${JAVA_HOME:-/usr}/bin/java" -version 2>&1 | head -1)"
             cd sdk
             # Run end2end tests
             .bin/run-end2tests.sh

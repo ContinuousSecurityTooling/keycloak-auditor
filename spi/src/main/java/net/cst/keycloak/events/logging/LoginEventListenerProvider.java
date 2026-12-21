@@ -11,6 +11,7 @@ import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.Objects;
 
 import net.cst.keycloak.audit.model.ConfigConstants;
 import net.cst.keycloak.userprofile.AuditUserProfileRegistrar;
@@ -36,7 +37,10 @@ public class LoginEventListenerProvider implements EventListenerProvider {
     @Override
     public void onEvent(Event event) {
         log.debug("Got event: {}", event.getType());
-        if (EventType.LOGIN.equals(event.getType())) {
+        // Objects.equals instead of EventType.LOGIN.equals(...): EventType is an enum up to Keycloak 26.x and an
+        // interface on Keycloak nightly (keycloak/keycloak#55858). Calling a method on it directly compiles to
+        // invokevirtual, which fails with IncompatibleClassChangeError when run against the interface.
+        if (Objects.equals(EventType.LOGIN, event.getType())) {
             RealmModel realm = this.model.getRealm(event.getRealmId());
             UserModel user = this.session.users().getUserById(realm, event.getUserId());
 
@@ -53,7 +57,7 @@ public class LoginEventListenerProvider implements EventListenerProvider {
                 AuditUserProfileRegistrar.registerClientLoginAttribute(session, realm, event.getClientId());
             }
         }
-        if (EventType.CLIENT_LOGIN.equals(event.getType())) {
+        if (Objects.equals(EventType.CLIENT_LOGIN, event.getType())) {
             RealmModel realm = this.model.getRealm(event.getRealmId());
             ClientModel client = this.session.clients().getClientByClientId(realm, event.getClientId());
 

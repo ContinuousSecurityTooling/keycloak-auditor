@@ -193,6 +193,10 @@ mvn clean verify          # compile + all tests
 mvn test -Dtest=SomeTest  # single test class
 ```
 
+Lombok is registered via `maven-compiler-plugin` `<annotationProcessorPaths>` in the root pom. Keep it there:
+since JDK 23, javac no longer runs annotation processors found on the classpath implicitly, so without it the
+build fails on JDK 25 with missing `log` symbols / Lombok-generated constructors.
+
 Final JAR: `spi/target/keycloak-auditor-spi.jar` (fat-jar with dependencies via assembly plugin).
 TypeScript types are generated from model classes into `sdk/src/spi.ts` during `process-classes`.
 The OpenAPI document is generated in the same phase into `spi/target/openapi/` and copied to `sdk/openapi.{yaml,json}`.
